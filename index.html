@@ -42,6 +42,102 @@
       color: inherit;
     }
 
+    /* زينة 2027 وحبل الأضوية */
+    .holiday-wrapper {
+      background: #072732;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .holiday-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 7px 12px 4px;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .holiday-lights span {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      flex: 0 0 10px;
+      border-radius: 50%;
+      animation: blink 1.4s infinite alternate;
+    }
+
+    .holiday-lights span::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 4px;
+      background: #234955;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .holiday-lights span:nth-child(4n+1) { background: #7AD17A; box-shadow: 0 0 8px rgba(122, 209, 122, 0.8); }
+    .holiday-lights span:nth-child(4n+2) { background: #C48342; box-shadow: 0 0 8px rgba(196, 131, 66, 0.8); animation-delay: .35s; }
+    .holiday-lights span:nth-child(4n+3) { background: #FFF3B0; box-shadow: 0 0 8px rgba(255, 243, 176, 0.85); animation-delay: .7s; }
+    .holiday-lights span:nth-child(4n)   { background: #4EE3EA; box-shadow: 0 0 8px rgba(78, 227, 234, 0.8); animation-delay: 1.05s; }
+
+    @keyframes blink {
+      from { opacity: 0.35; transform: scale(0.92); }
+      to   { opacity: 1;    transform: scale(1.08); }
+    }
+
+    .holiday-banner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0.35rem 1.5rem 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .holiday-text {
+      color: #FAD3AC;
+    }
+
+    .holiday-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .holiday-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .holiday-hidden .holiday-wrapper {
+      display: none;
+    }
+
+    .holiday-restore-wrap {
+      display: none;
+      max-width: 1200px;
+      margin: 0.5rem auto 0;
+      padding: 0 1.5rem;
+      text-align: left;
+    }
+
+    .holiday-hidden .holiday-restore-wrap {
+      display: block;
+    }
+
     /* الهيدر */
     header {
       background: rgba(255, 255, 255, 0.96);
@@ -726,11 +822,26 @@
 </head>
 <body>
 
+  <!-- حبل الأضوية وزينة 2027 -->
+  <div class="holiday-wrapper" id="holidayBar">
+    <div class="holiday-lights" id="holidayLights" aria-hidden="true"></div>
+    <div class="holiday-banner">
+      <div class="holiday-text">🎄 ❄️ 2027 — كل عام وأنتم بخير، ومعاً نواصل إحياء الأمل والحركة ❄️ 🎄</div>
+      <button type="button" class="holiday-toggle" id="toggleHolidayBtn">إخفاء الزينة</button>
+    </div>
+  </div>
+
+  <div class="holiday-restore-wrap">
+    <button type="button" class="holiday-toggle" id="restoreHolidayBtn" style="color: var(--dark-navy); border-color: var(--border); background: var(--white);">
+      ✨ إظهار زينة 2027
+    </button>
+  </div>
+
   <!-- الهيدر -->
   <header>
     <div class="nav-container">
       <div class="brand">
-        <!-- إذا أردت وضع صورة اللوغو، ضعها بجانب الملف باسم logo.png وأزل التعليق عن السطر التالي -->
+        <!-- إذا أردت وضع صورة اللوغو، ضعها بجانب الملف باسم logo.png واستبدل RL بـ <img src="logo.png" alt="RE LIFE CENTER"> -->
         <div class="brand-logo">RL</div>
         <div class="brand-text">
           <h1>مركز ري لايف للأطراف الاصطناعية</h1>
@@ -749,7 +860,7 @@
 
   <!-- القسم الرئيسي -->
   <section class="hero">
-    <div class="hero-badge">نحيي الأمل في أرضٍ أنهكها الألم</div>
+    <div class="hero-badge">🎄 ✨ 2027 — نحيي الأمل في أرضٍ أنهكها الألم ✨ 🎄</div>
     <h2>حلول متقدمة للأطراف الصناعية والأجهزة التقويمية</h2>
     <p>في مركز ري لايف (حمص)، نصمم ونصنع أحدث أنواع الأطراف الصناعية والمقومات الطبية بدقة عالية، لنمنحك الثقة والحركة والراحة التي تستحقها.</p>
     <div class="hero-btns">
@@ -950,15 +1061,34 @@
   </div>
 
   <!-- زر واتساب العائم -->
-  <a href="https://wa.me/963981340573?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20Re%20Life%20Center" class="float-wa" target="_blank">
+  <a href="https://wa.me/963981340573?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20Re%20Life%20Center" class="float-wa" target="_blank">
     💬 تواصل واتساب
   </a>
 
   <footer>
-    <p>© 2026 مركز ري لايف للأطراف الاصطناعية والتأهيل — <span>RE LIFE CENTER</span> | حمص، سوريا</p>
+    <p>© 2026–2027 مركز ري لايف للأطراف الاصطناعية والتأهيل — <span>RE LIFE CENTER</span> | حمص، سوريا</p>
   </footer>
 
   <script>
+    // =================================================================
+    // توليد حبل أضوية متجاوب مع عرض الشاشة + التحكم بإظهار/إخفاء الزينة
+    // =================================================================
+    const lightsContainer = document.getElementById("holidayLights");
+    function buildHolidayLights() {
+      const count = Math.max(10, Math.min(36, Math.floor(window.innerWidth / 45)));
+      lightsContainer.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        lightsContainer.appendChild(document.createElement("span"));
+      }
+    }
+    buildHolidayLights();
+    window.addEventListener("resize", buildHolidayLights);
+
+    const toggleHolidayBtn = document.getElementById("toggleHolidayBtn");
+    const restoreHolidayBtn = document.getElementById("restoreHolidayBtn");
+    toggleHolidayBtn.addEventListener("click", () => document.body.classList.add("holiday-hidden"));
+    restoreHolidayBtn.addEventListener("click", () => document.body.classList.remove("holiday-hidden"));
+
     // =================================================================
     // عدّل الأسعار، الأوصاف، والمميزات بسهولة من هذه القائمة فقط:
     // =================================================================
