@@ -47,7 +47,8 @@
     .brand-text h1 { font-size: 1.15rem; line-height: 1.2; }
     .brand-text span { font-size: .82rem; color: var(--primary-teal); font-weight: 800; }
     nav { display: flex; gap: 1.1rem; font-weight: 700; font-size: .93rem; flex-wrap: wrap; align-items: center; }
-    .owner-nav-btn { background: var(--soft-bg); border: 1px solid var(--border); padding: .35rem .85rem; border-radius: 999px; font-size: .84rem; font-weight: 800; cursor: pointer; }
+    .owner-nav-btn { background: var(--soft-bg); border: 1px solid var(--border); padding: .35rem .85rem; border-radius: 999px; font-size: .84rem; font-weight: 800; cursor: pointer; color: var(--dark-navy); }
+    .owner-nav-btn:hover { border-color: var(--warm-copper); color: var(--warm-copper); }
 
     .hero { background: linear-gradient(135deg, var(--dark-navy) 0%, #125864 60%, var(--primary-teal) 100%); color: #fff; text-align: center; padding: 4.5rem 1.5rem; }
     .hero-badge { display: inline-block; background: rgba(196,131,66,.22); border: 1px solid var(--warm-copper); color: #FAD3AC; padding: .35rem 1.15rem; border-radius: 50px; font-size: .95rem; font-weight: 700; margin-bottom: 1.1rem; }
@@ -90,6 +91,7 @@
     .owner-panel.open { display: block; }
     .owner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 1rem 0; }
     .owner-grid input, .owner-grid select { width: 100%; padding: .65rem .85rem; border: 1.5px solid var(--border); border-radius: 10px; }
+    .owner-error { color: #B9382F; font-size: .9rem; font-weight: 700; margin-top: .4rem; min-height: 1.2rem; }
     table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-bottom: 1rem; }
     th, td { border: 1px solid var(--border); padding: .6rem; text-align: right; }
     th { background: var(--soft-bg); }
@@ -165,12 +167,16 @@
 
       <div class="owner-panel" id="ownerPanel">
         <div id="ownerAuthBox">
-          <h4>تسجيل دخول المالكين (Supabase Auth)</h4>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;">
+            <h4>تسجيل دخول المالكين (Supabase Auth)</h4>
+            <button type="button" class="btn btn-light" id="closeOwnerAuthBtn">إغلاق</button>
+          </div>
           <form id="loginForm" class="owner-grid">
             <input type="email" id="authEmail" placeholder="ibrahimaboud48@gmail.com" required />
             <input type="password" id="authPassword" placeholder="كلمة السر" required />
             <button type="submit" class="btn btn-teal">دخول</button>
           </form>
+          <div class="owner-error" id="ownerError"></div>
         </div>
 
         <div id="ownerEditorBox" style="display:none;">
@@ -229,7 +235,7 @@
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
     const SUPABASE_URL = "https://wjfgvutvqitwrdgadkml.supabase.co";
-    const SUPABASE_ANON_KEY = "ضع_هنا_ANON_PUBLIC_KEY";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqZmd2dXR2cWl0d3JkZ2Fka21sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjEwMDMsImV4cCI6MjExNDEzNzAwM30.21SHnPXND2Ft3CUTAbjUuXpEX-rXwwUq_zVlRGRTmLM";
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const FALLBACK_PRODUCTS = [
@@ -254,7 +260,11 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
+      setTimeout(() => el.classList.remove("show"), 2400);
+    };
+
+    const setOwnerError = (msg = "") => {
+      document.getElementById("ownerError").textContent = msg;
     };
 
     // حبل الأضوية
@@ -271,20 +281,24 @@
     // جلب المنتجات من Supabase
     async function loadProducts() {
       const statusEl = document.getElementById("syncStatus");
-      if (SUPABASE_ANON_KEY.startsWith("ضع_هنا")) {
-        statusEl.textContent = "يعرض القائمة الافتراضية — أضف مفتاح Anon Key للربط الفوري";
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .order("sort_order", { ascending: true });
+
+        if (error) {
+          statusEl.textContent = `تعذر الاتصال بقاعدة البيانات (${error.message}) — عرض القائمة الافتراضية`;
+          renderProducts();
+          return;
+        }
+        if (data?.length) PRODUCTS = data;
+        statusEl.textContent = "مرتبط بقاعدة البيانات مباشرة (التحديثات تظهر فوراً)";
         renderProducts();
-        return;
-      }
-      const { data, error } = await supabase.from("products").select("*").order("sort_order", { ascending: true });
-      if (error) {
-        statusEl.textContent = "تعذر الاتصال بقاعدة البيانات؛ تم عرض القائمة الافتراضية";
+      } catch {
+        statusEl.textContent = "تعذر الوصول إلى Supabase — عرض القائمة الافتراضية";
         renderProducts();
-        return;
       }
-      if (data?.length) PRODUCTS = data;
-      statusEl.textContent = "مرتبط بقاعدة البيانات مباشرة (التحديثات تظهر فوراً)";
-      renderProducts();
     }
 
     function renderProducts() {
@@ -339,33 +353,48 @@
     document.getElementById("closeModal").onclick = closeModal;
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-    // لوحة المالكين و Auth
+    // لوحة المالكين و Auth (تفتح دائماً عند النقر)
     const panel = document.getElementById("ownerPanel");
+    const closeOwnerPanel = () => panel.classList.remove("open");
+
     document.getElementById("openOwnerBtn").onclick = async () => {
       panel.classList.add("open");
-      await refreshAuthUI();
+      setOwnerError("");
       panel.scrollIntoView({ behavior: "smooth" });
+      await refreshAuthUI();
     };
-    document.getElementById("closeOwnerBtn").onclick = () => panel.classList.remove("open");
+    document.getElementById("closeOwnerAuthBtn").onclick = closeOwnerPanel;
+    document.getElementById("closeOwnerBtn").onclick = closeOwnerPanel;
 
     async function refreshAuthUI() {
-      if (SUPABASE_ANON_KEY.startsWith(eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqZmd2dXR2cWl0d3JkZ2Fka21sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjEwMDMsImV4cCI6MjExNDEzNzAwM30.21SHnPXND2Ft3CUTAbjUuXpEX-rXwwUq_zVlRGRTmLM)) return;
-      const { data: { session } } = await supabase.auth.getSession();
-      const loggedIn = Boolean(session?.user);
-      document.getElementById("ownerAuthBox").style.display = loggedIn ? "none" : "block";
-      document.getElementById("ownerEditorBox").style.display = loggedIn ? "block" : "none";
-      if (loggedIn) {
-        document.getElementById("ownerUserEmail").textContent = `مسجل كـ: ${session.user.email}`;
-        renderOwnerTable();
+      try {
+        const { data: { session }, error } = await supabase.auth.getSession();
+        if (error) {
+          setOwnerError(`تعذر التحقق من الجلسة: ${error.message}`);
+          return;
+        }
+        const loggedIn = Boolean(session?.user);
+        document.getElementById("ownerAuthBox").style.display = loggedIn ? "none" : "block";
+        document.getElementById("ownerEditorBox").style.display = loggedIn ? "block" : "none";
+        if (loggedIn) {
+          document.getElementById("ownerUserEmail").textContent = `مسجل كـ: ${session.user.email}`;
+          renderOwnerTable();
+        }
+      } catch {
+        setOwnerError("تعذر الاتصال بخدمة المصادقة في Supabase.");
       }
     }
 
     document.getElementById("loginForm").onsubmit = async (e) => {
       e.preventDefault();
+      setOwnerError("");
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value;
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) return toast("بيانات الدخول غير صحيحة");
+      if (error) {
+        setOwnerError(`فشل الدخول: ${error.message}`);
+        return toast("بيانات الدخول غير صحيحة");
+      }
       toast("تم تسجيل الدخول");
       await refreshAuthUI();
     };
@@ -400,7 +429,7 @@
             price: row.querySelector('[data-f="price"]').value.trim()
           };
           const { error } = await supabase.from("products").update(payload).eq("id", id);
-          if (error) return toast("تعذر الحفظ (تأكد من RLS)");
+          if (error) return toast(`تعذر الحفظ: ${error.message}`);
           toast("تم التحديث للجميع");
           await loadProducts();
           renderOwnerTable();
@@ -410,7 +439,7 @@
       tbody.querySelectorAll("[data-del]").forEach(btn => {
         btn.onclick = async () => {
           const { error } = await supabase.from("products").delete().eq("id", btn.dataset.del);
-          if (error) return toast("تعذر الحذف");
+          if (error) return toast(`تعذر الحذف: ${error.message}`);
           toast("تم الحذف");
           await loadProducts();
           renderOwnerTable();
@@ -429,7 +458,7 @@
         sort_order: PRODUCTS.length + 1
       };
       const { error } = await supabase.from("products").insert(row);
-      if (error) return toast("تعذر الإضافة (تأكد من تسجيل الدخول)");
+      if (error) return toast(`تعذر الإضافة: ${error.message}`);
       e.target.reset();
       toast("تمت الإضافة");
       await loadProducts();
