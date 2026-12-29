@@ -827,13 +827,12 @@
     <div class="holiday-lights" id="holidayLights" aria-hidden="true"></div>
     <div class="holiday-banner">
       <div class="holiday-text">🎄 ❄️ 2027 — كل عام وأنتم بخير، ومعاً نواصل إحياء الأمل والحركة ❄️ 🎄</div>
-      <button type="button" class="holiday-toggle" id="toggleHolidayBtn">إخفاء الزينة</button>
+ 
     </div>
   </div>
 
   <div class="holiday-restore-wrap">
-    <button type="button" class="holiday-toggle" id="restoreHolidayBtn" style="color: var(--dark-navy); border-color: var(--border); background: var(--white);">
-      ✨ إظهار زينة 2027
+ 
     </button>
   </div>
 
@@ -842,7 +841,7 @@
     <div class="nav-container">
       <div class="brand">
         <!-- إذا أردت وضع صورة اللوغو، ضعها بجانب الملف باسم logo.png واستبدل RL بـ <img src="logo.png" alt="RE LIFE CENTER"> -->
-        <div class="brand-logo">RL</div>
+        <div class="brand-logo"> <img src="logo.png alt=""Re life center"</div>
         <div class="brand-text">
           <h1>مركز ري لايف للأطراف الاصطناعية</h1>
           <span>RE LIFE CENTER</span>
@@ -1086,8 +1085,7 @@
 
     const toggleHolidayBtn = document.getElementById("toggleHolidayBtn");
     const restoreHolidayBtn = document.getElementById("restoreHolidayBtn");
-    toggleHolidayBtn.addEventListener("click", () => document.body.classList.add("holiday-hidden"));
-    restoreHolidayBtn.addEventListener("click", () => document.body.classList.remove("holiday-hidden"));
+
 
     // =================================================================
     // عدّل الأسعار، الأوصاف، والمميزات بسهولة من هذه القائمة فقط:
@@ -1100,7 +1098,7 @@
         description: "طرف صناعي تحت الركبة ببطانة سيليكون مريحة وثبات ممتاز أثناء المشي.",
         features: ["بطانة سيليكون ناعمة تحمي الجلد وتقلل الاحتكاك", "ثبات عالٍ ومناسب للاستخدام اليومي", "ملائم لمستويات النشاط الخفيفة والمتوسطة"],
         duration: "7 - 10 أيام",
-        price: "يُحدد بعد التقييم"
+        price: "10000 syp"
       },
       {
         name: "طرف باسيف فاكوم (Passive Vacuum)",
@@ -1109,7 +1107,7 @@
         description: "نظام تعليق بالشفط السلبي يوفّر ثباتاً عالياً ويقلل حركة الطرف داخل الحوض.",
         features: ["نظام تفريغ هواء سلبي لزيادة الأمان", "توزيع متوازن للوزن على كامل الجذمور", "راحة إضافية أثناء المشي لمسافات أطول"],
         duration: "10 - 12 يوم",
-        price: "يُحدد بعد التقييم"
+        price: "10000 syp"
       },
       {
         name: "طرف كربون اكتيف فاكوم (Active Vacuum)",
