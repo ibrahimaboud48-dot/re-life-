@@ -17,6 +17,7 @@
       --white: #FFFFFF;
       --text-muted: #52676E;
       --border: #DCEAEA;
+      --shadow: 0 8px 24px rgba(11, 57, 72, 0.06);
     }
 
     * {
@@ -26,10 +27,14 @@
       font-family: 'Cairo', sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--soft-bg);
       color: var(--dark-navy);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     a {
@@ -39,18 +44,19 @@
 
     /* الهيدر */
     header {
-      background: var(--white);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(11, 57, 72, 0.05);
+      box-shadow: 0 2px 12px rgba(11, 57, 72, 0.05);
     }
 
     .nav-container {
       max-width: 1200px;
       margin: auto;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -65,9 +71,9 @@
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--primary-teal), var(--hope-green));
       color: var(--white);
       display: flex;
@@ -75,24 +81,38 @@
       justify-content: center;
       font-weight: 800;
       font-size: 1.2rem;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .brand-text h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--dark-navy);
       line-height: 1.2;
     }
 
     .brand-text span {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--primary-teal);
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
 
     nav {
       display: flex;
-      gap: 1.5rem;
-      font-weight: 600;
+      gap: 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      transition: 0.2s;
     }
 
     nav a:hover {
@@ -104,15 +124,17 @@
       background: linear-gradient(135deg, var(--dark-navy) 0%, #125864 60%, var(--primary-teal) 100%);
       color: var(--white);
       text-align: center;
-      padding: 4.5rem 1.5rem;
+      padding: 5rem 1.5rem 4.5rem;
+      position: relative;
+      overflow: hidden;
     }
 
     .hero-badge {
       display: inline-block;
-      background: rgba(196, 131, 66, 0.25);
+      background: rgba(196, 131, 66, 0.22);
       border: 1px solid var(--warm-copper);
       color: #FAD3AC;
-      padding: 0.35rem 1rem;
+      padding: 0.35rem 1.15rem;
       border-radius: 50px;
       font-size: 0.95rem;
       font-weight: 700;
@@ -120,16 +142,16 @@
     }
 
     .hero h2 {
-      font-size: 2.3rem;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
       margin-bottom: 1rem;
       font-weight: 800;
     }
 
     .hero p {
-      max-width: 700px;
-      margin: 0 auto 2rem;
-      font-size: 1.1rem;
-      opacity: 0.92;
+      max-width: 720px;
+      margin: 0 auto 2.2rem;
+      font-size: 1.08rem;
+      opacity: 0.94;
     }
 
     .hero-btns {
@@ -147,6 +169,10 @@
       border: none;
       transition: 0.2s ease;
       font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
     }
 
     .btn-primary {
@@ -156,6 +182,16 @@
 
     .btn-primary:hover {
       background: #A96E34;
+      transform: translateY(-2px);
+    }
+
+    .btn-teal {
+      background: var(--primary-teal);
+      color: var(--white);
+    }
+
+    .btn-teal:hover {
+      background: #15878C;
     }
 
     .btn-outline {
@@ -169,11 +205,20 @@
       color: var(--dark-navy);
     }
 
-    /* قسم المنتجات */
+    /* الحاويات والأقسام */
+    .section {
+      padding: 4rem 1.5rem;
+    }
+
+    .section-white {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
     .container {
       max-width: 1200px;
       margin: auto;
-      padding: 3.5rem 1.5rem;
     }
 
     .section-header {
@@ -184,19 +229,53 @@
     .section-header h3 {
       font-size: 1.9rem;
       color: var(--dark-navy);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .section-header p {
       color: var(--text-muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* البحث والفلاتر */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      align-items: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 1rem;
+      color: var(--dark-navy);
+      outline: none;
+      transition: 0.2s;
+      box-shadow: 0 3px 10px rgba(11, 57, 72, 0.03);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary-teal);
+      box-shadow: 0 0 0 4px rgba(28, 163, 169, 0.12);
     }
 
     .filters {
       display: flex;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
-      margin-bottom: 2rem;
     }
 
     .filter-btn {
@@ -217,6 +296,7 @@
       border-color: var(--primary-teal);
     }
 
+    /* بطاقات المنتجات */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -226,41 +306,49 @@
     .card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(11, 57, 72, 0.04);
+      box-shadow: var(--shadow);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 22px rgba(11, 57, 72, 0.08);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 26px rgba(11, 57, 72, 0.09);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
     }
 
     .card-tag {
-      display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--primary-teal);
       background: #E8F6F6;
       padding: 0.25rem 0.75rem;
       border-radius: 50px;
-      margin-bottom: 0.9rem;
-      width: fit-content;
+    }
+
+    .card-icon {
+      font-size: 1.4rem;
     }
 
     .card h4 {
-      font-size: 1.2rem;
-      margin-bottom: 0.6rem;
+      font-size: 1.18rem;
+      margin-bottom: 0.55rem;
       color: var(--dark-navy);
     }
 
     .card p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 1.2rem;
     }
 
@@ -271,20 +359,42 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .price {
       font-weight: 800;
       color: var(--warm-copper);
-      font-size: 1.05rem;
+      font-size: 1rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .details-btn {
+      background: var(--soft-bg);
+      color: var(--dark-navy);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .details-btn:hover {
+      border-color: var(--primary-teal);
+      color: var(--primary-teal);
     }
 
     .whatsapp-btn {
       background: #25D366;
       color: var(--white);
-      padding: 0.45rem 0.95rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
@@ -292,53 +402,118 @@
       background: #1DA851;
     }
 
-    /* قسم التواصل */
-    .contact-section {
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem;
       background: var(--white);
-      border-top: 1px solid var(--border);
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
     }
 
-    .contact-grid {
+    /* رحلة المريض */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 0.9rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-teal), var(--hope-green));
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-card h4 {
+      margin-bottom: 0.45rem;
+      color: var(--dark-navy);
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* من نحن والفريق */
+    .team-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
       margin-top: 2rem;
     }
 
-    .contact-card {
-      background: var(--soft-bg);
+    .team-card {
+      background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.8rem;
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
       text-align: center;
+      box-shadow: var(--shadow);
     }
 
-    .contact-card h4 {
-      font-size: 1.3rem;
-      color: var(--dark-navy);
-      margin-bottom: 0.3rem;
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--dark-navy), var(--primary-teal));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 auto 1rem;
     }
 
-    .contact-card .role {
+    .team-card h4 {
+      font-size: 1.28rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .team-role {
       color: var(--primary-teal);
       font-weight: 700;
       font-size: 0.92rem;
-      margin-bottom: 1.2rem;
       display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .team-bio {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
     }
 
     .contact-links {
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.6rem;
     }
 
     .contact-link {
-      background: var(--white);
+      background: var(--soft-bg);
       border: 1px solid var(--border);
-      padding: 0.65rem 1rem;
+      padding: 0.55rem 0.9rem;
       border-radius: 10px;
       font-weight: 700;
+      font-size: 0.92rem;
       direction: ltr;
       transition: 0.2s;
     }
@@ -348,11 +523,198 @@
       color: var(--primary-teal);
     }
 
+    /* الأسئلة الشائعة */
+    .faq-list {
+      max-width: 820px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .faq-item {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.1rem 1.3rem;
+      text-align: right;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--dark-navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease, padding 0.25s ease;
+      padding: 0 1.3rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding: 0 1.3rem 1.1rem;
+    }
+
+    /* نموذج الحجز والخريطة */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .booking-card, .map-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+      color: var(--dark-navy);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary-teal);
+    }
+
+    .map-card iframe {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    /* نافذة التفاصيل (Modal) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 57, 72, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 300;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--soft-bg);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--dark-navy);
+      font-weight: 800;
+    }
+
+    .modal h3 {
+      margin: 0.6rem 0;
+      color: var(--dark-navy);
+    }
+
+    .modal-list {
+      margin: 1rem 0;
+      padding-right: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .modal-meta {
+      background: var(--soft-bg);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* زر واتساب العائم */
+    .float-wa {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #25D366;
+      color: var(--white);
+      padding: 0.75rem 1.15rem;
+      border-radius: 50px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+    }
+
+    .float-wa:hover {
+      transform: scale(1.05);
+      background: #1DA851;
+    }
+
     footer {
       background: var(--dark-navy);
       color: var(--white);
       text-align: center;
-      padding: 1.8rem 1.5rem;
+      padding: 2rem 1.5rem;
       font-size: 0.95rem;
     }
 
@@ -364,9 +726,11 @@
 </head>
 <body>
 
+  <!-- الهيدر -->
   <header>
     <div class="nav-container">
       <div class="brand">
+        <!-- إذا أردت وضع صورة اللوغو، ضعها بجانب الملف باسم logo.png وأزل التعليق عن السطر التالي -->
         <div class="brand-logo">RL</div>
         <div class="brand-text">
           <h1>مركز ري لايف للأطراف الاصطناعية</h1>
@@ -375,48 +739,94 @@
       </div>
       <nav>
         <a href="#products">الأطراف والمقومات</a>
-        <a href="#contact">تواصل معنا</a>
+        <a href="#journey">رحلة المريض</a>
+        <a href="#team">من نحن</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#booking">احجز تقييم</a>
       </nav>
     </div>
   </header>
 
+  <!-- القسم الرئيسي -->
   <section class="hero">
     <div class="hero-badge">نحيي الأمل في أرضٍ أنهكها الألم</div>
     <h2>حلول متقدمة للأطراف الصناعية والأجهزة التقويمية</h2>
-    <p>في مركز ري لايف (حمص)، نقدم تصنيع وتأهيل أحدث أنواع الأطراف الصناعية والمقومات الطبية بدقة عالية وراحة تناسب احتياجات كل حالة.</p>
+    <p>في مركز ري لايف (حمص)، نصمم ونصنع أحدث أنواع الأطراف الصناعية والمقومات الطبية بدقة عالية، لنمنحك الثقة والحركة والراحة التي تستحقها.</p>
     <div class="hero-btns">
       <a href="#products" class="btn btn-primary">تصفح الأنواع والأسعار</a>
-      <a href="#contact" class="btn btn-outline">احجز استشارة</a>
+      <a href="#booking" class="btn btn-outline">احجز تقييم أولي مجاني</a>
     </div>
   </section>
 
-  <section class="container" id="products">
-    <div class="section-header">
-      <h3>قائمة الأطراف الصناعية والأجهزة التقويمية</h3>
-      <p>يمكنك تصفية المنتجات حسب التصنيف أو الاستفسار مباشرة عبر الواتساب</p>
-    </div>
-
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-category="الكل">الكل</button>
-      <button class="filter-btn" data-category="الأطراف السفلية">الأطراف السفلية</button>
-      <button class="filter-btn" data-category="أطراف بتر القدم">أطراف بتر القدم</button>
-      <button class="filter-btn" data-category="الأجهزة التقويمية">الأجهزة التقويمية</button>
-    </div>
-
-    <div class="products-grid" id="productsGrid"></div>
-  </section>
-
-  <section class="contact-section" id="contact">
+  <!-- قسم الأطراف والمنتجات -->
+  <section class="section" id="products">
     <div class="container">
       <div class="section-header">
-        <h3>تواصل معنا مباشرة</h3>
-        <p>فريق الأخصائيين في خدمتكم للإجابة على جميع الاستفسارات وحجز المواعيد</p>
+        <h3>الأطراف الصناعية والأجهزة التقويمية</h3>
+        <p>ابحث بالاسم أو اختر التصنيف المناسب، وانقر على "التفاصيل" للاطلاع على المواصفات الكاملة</p>
       </div>
 
-      <div class="contact-grid">
-        <div class="contact-card">
+      <div class="controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="ابحث عن طرف أو مقومة... (مثال: سيليكون، كربون، AFO)" />
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-category="الكل">الكل (12)</button>
+          <button class="filter-btn" data-category="الأطراف السفلية">الأطراف السفلية</button>
+          <button class="filter-btn" data-category="أطراف بتر القدم">أطراف بتر القدم</button>
+          <button class="filter-btn" data-category="الأجهزة التقويمية">الأجهزة التقويمية</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- رحلة المريض -->
+  <section class="section section-white" id="journey">
+    <div class="container">
+      <div class="section-header">
+        <h3>رحلة المريض في ري لايف سنتر</h3>
+        <p>أربع خطوات مدروسة نرافقك فيها من أول استشارة حتى المشي بثقة</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>التقييم والاستشارة</h4>
+          <p>فحص الحالة الصحية وتحديد أنسب نوع طرف أو مقومة مع شرح الخيارات والتكلفة بكل شفافية.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>أخذ القياسات الدقيقة</h4>
+          <p>أخذ قالب ومقاسات مخصصة لكل حالة لضمان أقصى درجات التطابق والراحة وتوزيع الوزن.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>التصنيع والتجربة (البروفة)</h4>
+          <p>تصنيع الطرف بأفضل الخامات ثم تجربته وتعديل المحاذاة بدقة قبل التسليم النهائي.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>التسليم والتأهيل والمتابعة</h4>
+          <p>تدريب المريض على الاستخدام الصحيح والمشي، مع متابعة دورية وصيانة مستمرة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- من نحن والفريق -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-header">
+        <h3>من نحن — فريق الأخصائيين</h3>
+        <p>تأسس مركز ري لايف في حمص لتقديم خدمات الأطراف الصناعية والأجهزة التقويمية بمعايير مهنية وإنسانية عالية</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">IB</div>
           <h4>op ibrahim</h4>
-          <span class="role">أخصائي أطراف صناعية وأجهزة تقويمية</span>
+          <span class="team-role">إبراهيم لؤي عبود — أخصائي أطراف صناعية وأجهزة تقويمية</span>
+          <p class="team-bio">شريك مؤسس في مركز ري لايف، حاصل على دبلوم في الأطراف الصناعية والأجهزة التقويمية من المعهد الصحي في حمص، وخبرة تطوعية وميدانية في تأهيل وتصنيع الأطراف.</p>
           <div class="contact-links">
             <a class="contact-link" href="tel:+963981340573">📞 0981340573</a>
             <a class="contact-link" href="https://wa.me/963981340573" target="_blank">💬 واتساب: 0981340573</a>
@@ -424,9 +834,11 @@
           </div>
         </div>
 
-        <div class="contact-card">
+        <div class="team-card">
+          <div class="avatar">RO</div>
           <h4>op rose</h4>
-          <span class="role">أخصائية أطراف صناعية ومقومات عظمية</span>
+          <span class="team-role">روز حسان حبش — أخصائية أطراف صناعية ومقومات عظمية</span>
+          <p class="team-bio">شريكة مؤسسة في مركز ري لايف، حاصلة على دبلوم في العلوم الصحية اختصاص الأطراف الصناعية والمقومات العظمية، وخبرة في التقييم والدعم التأهيلي للمستفيدين.</p>
           <div class="contact-links">
             <a class="contact-link" href="tel:+963938724946">📞 0938724946</a>
             <a class="contact-link" href="https://wa.me/963938724946" target="_blank">💬 واتساب: 0938724946</a>
@@ -437,97 +849,264 @@
     </div>
   </section>
 
+  <!-- الأسئلة الشائعة -->
+  <section class="section section-white" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h3>الأسئلة الشائعة</h3>
+        <p>إجابات سريعة على أكثر الأسئلة التي تهم المرضى وعائلاتهم</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">كم يستغرق تصنيع الطرف الصناعي أو المقومة؟ <span>+</span></button>
+          <div class="faq-a">تتراوح المدة عادة بين 5 إلى 14 يوم عمل حسب نوع الطرف أو المقومة وتوفر القطع المطلوبة، مع جلسة بروفة وتجربة قبل التسليم.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">كيف يتم تحديد السعر النهائي؟ <span>+</span></button>
+          <div class="faq-a">يعتمد السعر على مستوى البتر، نوع الخامات (مثل السيليكون أو الكربون)، ونوع المفصل والقدم المناسبة لنشاط المريض اليومي بعد التقييم المباشر.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">هل يوجد صيانة وتعديل بعد التسليم؟ <span>+</span></button>
+          <div class="faq-a">نعم، نوفر متابعة دورية وتعديلات على القياس والمحاذاة لضمان استمرار راحة المريض وسلامة استخدام الطرف أو المقومة.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">هل تشمل الخدمة تدريباً وتأهيلاً على المشي؟ <span>+</span></button>
+          <div class="faq-a">بالتأكيد، نرافق المريض في الخطوات الأولى للاستخدام والتدريب على التوازن والمشي الصحيح والآمن.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نموذج الحجز والموقع الجغرافي -->
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <h3>احجز تقييم أولي</h3>
+        <p>املأ البيانات وسيتم تجهيز رسالة واتساب منسقة وإرسالها مباشرة للأخصائي الذي تختاره</p>
+      </div>
+      <div class="booking-grid">
+        <form class="booking-card" id="bookingForm">
+          <div class="form-group">
+            <label for="bName">الاسم الكامل</label>
+            <input type="text" id="bName" placeholder="أدخل اسمك" required />
+          </div>
+          <div class="form-group">
+            <label for="bPhone">رقم الهاتف</label>
+            <input type="tel" id="bPhone" placeholder="مثال: 09XXXXXXXX" required />
+          </div>
+          <div class="form-group">
+            <label for="bProduct">الطرف أو المقومة المطلوبة</label>
+            <select id="bProduct"></select>
+          </div>
+          <div class="form-group">
+            <label for="bSpecialist">اختر الأخصائي للتواصل</label>
+            <select id="bSpecialist">
+              <option value="963981340573">op ibrahim (0981340573)</option>
+              <option value="963938724946">op rose (0938724946)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bNotes">ملاحظات عن الحالة (اختياري)</label>
+            <textarea id="bNotes" rows="3" placeholder="اكتب أي تفاصيل تساعدنا في الاستشارة..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-teal" style="width: 100%;">إرسال طلب التقييم عبر واتساب</button>
+        </form>
+
+        <div class="map-card">
+          <h4>موقع المركز وأوقات الدوام</h4>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.4rem;">
+            📍 <strong>العنوان:</strong> حمص، سوريا<br />
+            🕒 <strong>أوقات الدوام:</strong> السبت إلى الخميس — من 9:00 صباحاً حتى 5:00 مساءً<br />
+            📞 <strong>للحجز السريع:</strong> 0981340573 / 0938724946
+          </p>
+          <iframe
+            src="https://www.google.com/maps?q=Homs,Syria&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="موقع مركز ري لايف في حمص">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نافذة تفاصيل المنتج (Modal) -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal">×</button>
+      <span class="card-tag" id="mCategory"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc" style="color: var(--text-muted);"></p>
+      <ul class="modal-list" id="mFeatures"></ul>
+      <div class="modal-meta">
+        <span><strong>المدة التقريبية:</strong> <span id="mDuration"></span></span>
+        <span><strong>السعر:</strong> <span id="mPrice" style="color: var(--warm-copper); font-weight: 800;"></span></span>
+      </div>
+      <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+        <a id="mWaIbrahim" class="btn btn-teal" style="flex: 1;" target="_blank">استشارة op ibrahim</a>
+        <a id="mWaRose" class="btn btn-primary" style="flex: 1;" target="_blank">استشارة op rose</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- زر واتساب العائم -->
+  <a href="https://wa.me/963981340573?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20Re%20Life%20Center" class="float-wa" target="_blank">
+    💬 تواصل واتساب
+  </a>
+
   <footer>
     <p>© 2026 مركز ري لايف للأطراف الاصطناعية والتأهيل — <span>RE LIFE CENTER</span> | حمص، سوريا</p>
   </footer>
 
   <script>
     // =================================================================
-    // عدّل الأسعار والأوصاف بسهولة من هذه القائمة فقط:
+    // عدّل الأسعار، الأوصاف، والمميزات بسهولة من هذه القائمة فقط:
     // =================================================================
     const PRODUCTS = [
       {
         name: "طرف سيليكون تحت الركبة",
         category: "الأطراف السفلية",
+        icon: "🦿",
         description: "طرف صناعي تحت الركبة ببطانة سيليكون مريحة وثبات ممتاز أثناء المشي.",
+        features: ["بطانة سيليكون ناعمة تحمي الجلد وتقلل الاحتكاك", "ثبات عالٍ ومناسب للاستخدام اليومي", "ملائم لمستويات النشاط الخفيفة والمتوسطة"],
+        duration: "7 - 10 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف باسيف فاكوم (Passive Vacuum)",
         category: "الأطراف السفلية",
-        description: "نظام تعليق بالشفط السلبي يوفّر ثباتاً عالياً ويقلل الاحتكاك.",
+        icon: "🦿",
+        description: "نظام تعليق بالشفط السلبي يوفّر ثباتاً عالياً ويقلل حركة الطرف داخل الحوض.",
+        features: ["نظام تفريغ هواء سلبي لزيادة الأمان", "توزيع متوازن للوزن على كامل الجذمور", "راحة إضافية أثناء المشي لمسافات أطول"],
+        duration: "10 - 12 يوم",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف كربون اكتيف فاكوم (Active Vacuum)",
         category: "الأطراف السفلية",
+        icon: "⚡",
         description: "مصنوع من ألياف الكربون الخفيفة مع نظام شفط فعّال لأفضل أداء وحركة.",
+        features: ["خفة وزن فائقة ومتانة عالية من الكربون", "نظام شفط فعّال يعزز التحكم الكامل بالطرف", "مناسب للأشخاص ذوي النشاط العالي"],
+        duration: "10 - 14 يوم",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف سوفت تحت الركبة",
         category: "الأطراف السفلية",
-        description: "تصميم خفيف وعملي ببطانة داخلية طرية مناسب للاستخدام اليومي.",
+        icon: "🦿",
+        description: "تصميم خفيف وعملي ببطانة داخلية طرية مناسب للاستخدام اليومي المريح.",
+        features: ["بطانة داخلية طرية وخفيفة الوزن", "سهولة في اللبس والخلع", "خيار عملي واقتصادي للاستخدام اليومي"],
+        duration: "5 - 8 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف كربون سيليكون مع مفصل ميكانيك وقدم بروتان",
         category: "الأطراف السفلية",
-        description: "تركيبة متقدمة من الكربون والسيليكون مع مفصل ركبة ميكانيكي وقدم بروتان.",
+        icon: "🦿",
+        description: "تركيبة متقدمة من الكربون والسيليكون مع مفصل ميكانيكي وقدم بروتان.",
+        features: ["هيكل كربون متين مع بطانة سيليكون مريحة", "مفصل ميكانيكي يدعم حركة طبيعية للركبة", "قدم بروتان مرنة تمتص الصدمات"],
+        duration: "10 - 14 يوم",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف بتر القدم سايم (Syme)",
         category: "أطراف بتر القدم",
+        icon: "🦶",
         description: "مخصص لحالات بتر القدم على مستوى الكاحل مع توزيع مريح للوزن.",
+        features: ["مصمم لتحمل الوزن بشكل مباشر ومريح", "مظهر طبيعي متوافق مع الحذاء", "ثبات ممتاز أثناء الوقوف والمشي"],
+        duration: "7 - 10 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف بتر القدم تشوبارت (Chopart)",
         category: "أطراف بتر القدم",
+        icon: "🦶",
         description: "طرف تعويضي مخصص لبتر منتصف القدم يدعم التوازن الطبيعي.",
+        features: ["يدعم القوس الأمامي للقدم ويعوض الجزء المفقود", "تصميم مدمج يناسب الأحذية اليومية", "يحسن التوازن ويخفف الإجهاد"],
+        duration: "7 - 10 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف بتر القدم الجزئية سيليكون",
         category: "أطراف بتر القدم",
+        icon: "🦶",
         description: "طرف تجميلي ووظيفي من السيليكون لحالات البتر الجزئي للقدم.",
+        features: ["مظهر تجميلي طبيعي جداً ولون متقارب للجلد", "مرونة عالية أثناء المشي", "حماية ممتازة للأنسجة المتبقية"],
+        duration: "7 - 10 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "طرف بتر القدم الجزئية",
         category: "أطراف بتر القدم",
+        icon: "🦶",
         description: "دعم مخصص لحالات البتر الجزئي لتسهيل المشي داخل الحذاء.",
+        features: ["خفيف الوزن وعملي", "يمنع انزلاق القدم داخل الحذاء", "يساعد على استعادة نمط المشي الطبيعي"],
+        duration: "5 - 7 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "مقومة AFO",
         category: "الأجهزة التقويمية",
+        icon: "🦴",
         description: "مقومة كاحل وقدم لدعم المفصل وتحسين نمط المشي.",
+        features: ["مناسبة لحالات هبوط القدم أو ضعف عضلات الكاحل", "تصميم خفيف يمكن ارتداؤه داخل الحذاء", "دعم مستمر لثبات المفصل"],
+        duration: "5 - 7 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "مقومة KAFO",
         category: "الأجهزة التقويمية",
+        icon: "🦴",
         description: "مقومة ركبة وكاحل وقدم لتثبيت الطرف السفلي ودعمه أثناء الوقوف والمشي.",
+        features: ["دعم كامل للركبة والكاحل والقدم", "مفاصل قوية وآمنة مع إمكانية القفل والفتح", "مصنوعة حسب مقاسات المريض بدقة"],
+        duration: "7 - 10 أيام",
         price: "يُحدد بعد التقييم"
       },
       {
         name: "مقومة HKAFO",
         category: "الأجهزة التقويمية",
+        icon: "🦴",
         description: "مقومة ورك وركبة وكاحل وقدم للحالات التي تحتاج دعماً كاملاً للطرف السفلي.",
+        features: ["تحكم شامل بالورك والركبة والكاحل", "مناسبة لحالات الضعف العضلي الشديد أو الشلل", "دعم عالٍ للاستقرار والتوازن"],
+        duration: "10 - 14 يوم",
         price: "يُحدد بعد التقييم"
       }
     ];
 
     const grid = document.getElementById("productsGrid");
     const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+    const productSelect = document.getElementById("bProduct");
+    let currentCategory = "الكل";
 
-    function renderProducts(selectedCategory = "الكل") {
+    // تعبئة قائمة المنتجات في نموذج الحجز
+    const generalOpt = document.createElement("option");
+    generalOpt.value = "استشارة عامة";
+    generalOpt.textContent = "استشارة عامة (تحديد أنسب نوع بعد الفحص)";
+    productSelect.appendChild(generalOpt);
+    PRODUCTS.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.name;
+      opt.textContent = p.name;
+      productSelect.appendChild(opt);
+    });
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLowerCase();
       grid.innerHTML = "";
-      const filtered = selectedCategory === "الكل"
-        ? PRODUCTS
-        : PRODUCTS.filter(item => item.category === selectedCategory);
+      const filtered = PRODUCTS.filter(item => {
+        const matchCat = currentCategory === "الكل" || item.category === currentCategory;
+        const matchSearch =
+          item.name.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل "سيليكون" أو "مقومة".</div>`;
+        return;
+      }
 
       filtered.forEach(item => {
         const message = encodeURIComponent(`مرحباً، أود الاستفسار عن: ${item.name}`);
@@ -535,15 +1114,22 @@
         card.className = "card";
         card.innerHTML = `
           <div>
-            <span class="card-tag">${item.category}</span>
+            <div class="card-top">
+              <span class="card-tag">${item.category}</span>
+              <span class="card-icon">${item.icon}</span>
+            </div>
             <h4>${item.name}</h4>
             <p>${item.description}</p>
           </div>
           <div class="card-footer">
             <span class="price">${item.price}</span>
-            <a class="whatsapp-btn" href="https://wa.me/963981340573?text=${message}" target="_blank">استفسار واتساب</a>
+            <div class="card-actions">
+              <button class="details-btn" type="button">التفاصيل</button>
+              <a class="whatsapp-btn" href="https://wa.me/963981340573?text=${message}" target="_blank">واتساب</a>
+            </div>
           </div>
         `;
+        card.querySelector(".details-btn").addEventListener("click", () => openModal(item));
         grid.appendChild(card);
       });
     }
@@ -552,8 +1138,74 @@
       btn.addEventListener("click", () => {
         filterButtons.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        renderProducts(btn.dataset.category);
+        currentCategory = btn.dataset.category;
+        renderProducts();
       });
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+
+    // نافذة التفاصيل (Modal)
+    const modal = document.getElementById("productModal");
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("show");
+    });
+
+    function openModal(item) {
+      document.getElementById("mCategory").textContent = item.category;
+      document.getElementById("mTitle").textContent = item.name;
+      document.getElementById("mDesc").textContent = item.description;
+      document.getElementById("mDuration").textContent = item.duration;
+      document.getElementById("mPrice").textContent = item.price;
+
+      const list = document.getElementById("mFeatures");
+      list.innerHTML = "";
+      item.features.forEach(f => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        list.appendChild(li);
+      });
+
+      const msg = encodeURIComponent(`مرحباً، أود الاستفسار وحجز تقييم بخصوص: ${item.name}`);
+      document.getElementById("mWaIbrahim").href = `https://wa.me/963981340573?text=${msg}`;
+      document.getElementById("mWaRose").href = `https://wa.me/963938724946?text=${msg}`;
+      modal.classList.add("show");
+    }
+
+    // الأسئلة الشائعة (Accordion)
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(i => {
+          i.classList.remove("open");
+          i.querySelector(".faq-q span").textContent = "+";
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.querySelector("span").textContent = "−";
+        }
+      });
+    });
+
+    // نموذج حجز التقييم -> فتح واتساب برسالة منسقة
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("bName").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const product = document.getElementById("bProduct").value;
+      const specialistPhone = document.getElementById("bSpecialist").value;
+      const notes = document.getElementById("bNotes").value.trim();
+
+      const text =
+        `مرحباً، أود حجز تقييم أولي في Re Life Center:\n` +
+        `• الاسم: ${name}\n` +
+        `• رقم الهاتف: ${phone}\n` +
+        `• الطرف/المقومة: ${product}` +
+        (notes ? `\n• ملاحظات: ${notes}` : "");
+
+      window.open(`https://wa.me/${specialistPhone}?text=${encodeURIComponent(text)}`, "_blank");
     });
 
     renderProducts();
